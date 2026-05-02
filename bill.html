@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Current Bill Splitter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 font-sans p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto space-y-6">
+        <!-- Header -->
+        <header class="flex items-center space-x-3 mb-8">
+            <div class="p-3 bg-blue-600 text-white rounded-xl shadow-sm">
+                <!-- Calculator Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16.01" y1="10" y2="10"/><line x1="16" x2="16.01" y1="14" y2="14"/><line x1="16" x2="16.01" y1="18" y2="18"/><line x1="8" x2="8.01" y1="10" y2="10"/><line x1="8" x2="8.01" y1="14" y2="14"/><line x1="8" x2="8.01" y1="18" y2="18"/><line x1="12" x2="12.01" y1="10" y2="10"/><line x1="12" x2="12.01" y1="14" y2="14"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-slate-900">Current Bill Splitter</h1>
+                <p class="text-slate-500 text-sm"></p>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Left Column: Inputs -->
+            <div class="lg:col-span-1 space-y-6">
+                
+                <!-- Global Settings Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-100/50 border-b border-slate-200 px-5 py-4 flex items-center space-x-2">
+                        <!-- Settings Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <h2 class="font-semibold text-slate-700">Global Settings</h2>
+                    </div>
+                    <div class="p-5 space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Per Unit Rate (₹)</label>
+                            <input type="number" id="setting-rate" class="global-setting w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors" />
+                        </div>
+                        <div>
+                            <label class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
+                                <span>Total Fixed Charge (₹)</span>
+                                <span id="base-charge-display" class="text-blue-500 bg-blue-50 px-2 py-0.5 rounded-md normal-case">
+                                    ₹0 / person
+                                </span>
+                            </label>
+                            <input type="number" id="setting-fixed-charge" class="global-setting w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Total Units in Bill</label>
+                            <input type="number" id="setting-total-bill-units" class="global-setting w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Summary Mini-Card -->
+                <div class="bg-blue-600 text-white rounded-2xl shadow-md p-6">
+                    <h3 class="text-blue-100 text-sm font-medium mb-1">Total Amount Due</h3>
+                    <div id="total-collected-display" class="text-4xl font-bold mb-4">₹0</div>
+                    
+                    <div class="grid grid-cols-2 gap-4 text-sm border-t border-blue-500 pt-4">
+                        <div>
+                            <div class="text-blue-200">Total Primary Units</div>
+                            <div id="total-primary-display" class="font-semibold">0</div>
+                        </div>
+                        <div>
+                            <div class="text-blue-200">Distributed Extra</div>
+                            <div class="font-semibold"><span id="total-extra-display">0</span> <span class="text-xs font-normal opacity-70">/ <span id="total-units-target">0</span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Tenants and Results -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Tenants Data Entry -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-100/50 border-b border-slate-200 px-5 py-4 flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <!-- Users Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <h2 class="font-semibold text-slate-700">Meter Readings</h2>
+                        </div>
+                        <button id="add-tenant-btn" class="flex items-center space-x-1 text-sm font-medium text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors">
+                            <!-- Plus Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                            <span>Add Tenant</span>
+                        </button>
+                    </div>
+                    
+                    <div class="p-0 overflow-x-auto">
+                        <table class="w-full text-left text-sm whitespace-nowrap">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-slate-500">
+                                <tr>
+                                    <th class="px-5 py-3 font-medium">Tenant Name</th>
+                                    <th class="px-5 py-3 font-medium">Current Reading</th>
+                                    <th class="px-5 py-3 font-medium">Previous Reading</th>
+                                    <th class="px-5 py-3 font-medium text-center w-12"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tenants-tbody" class="divide-y divide-slate-100">
+                                <!-- Tenant Rows Rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Calculated Final Bills -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-100/50 border-b border-slate-200 px-5 py-4 flex items-center space-x-2">
+                        <!-- ReceiptText Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></svg>
+                        <h2 class="font-semibold text-slate-700">Calculated Bills Breakdown</h2>
+                    </div>
+                    
+                    <div class="p-0 overflow-x-auto">
+                        <table class="w-full text-left text-sm whitespace-nowrap">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-slate-500">
+                                <tr>
+                                    <th class="px-5 py-3 font-medium">Tenant</th>
+                                    <th class="px-5 py-3 font-medium text-right">Primary Units</th>
+                                    <th class="px-5 py-3 font-medium text-right">Extra Units</th>
+                                    <th class="px-5 py-3 font-medium text-right bg-blue-50/50">Total Units</th>
+                                    <th class="px-5 py-3 font-medium text-right">Base Charge</th>
+                                    <th class="px-5 py-3 font-medium text-right text-slate-900 bg-slate-100">Final Bill</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-tbody" class="divide-y divide-slate-100">
+                                <!-- Result Rows Rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Application State ---
+        let globalSettings = {
+            rate: 0,
+            fixedCharge: 0,
+            totalBillUnits: 0, // Default calculated from March example (968 primary + 114 extra)
+        };
+
+        let tenants = [
+            { id: '1', name: 'Suresh', current: 0, previous: 0 },
+            { id: '2', name: 'S.S. Rao', current: 0, previous: 0 },
+            { id: '3', name: 'Ramulu', current: 0, previous: 0 },
+            { id: '4', name: 'Krishna', current: 0, previous: 0 },
+            { id: '5', name: 'Ratna', current: 0, previous: 0 },
+            { id: '6', name: 'Rakesh', current: 0, previous: 0 },
+        ];
+
+        // --- 2. DOM Elements ---
+        const rateInput = document.getElementById('setting-rate');
+        const fixedChargeInput = document.getElementById('setting-fixed-charge');
+        const totalBillUnitsInput = document.getElementById('setting-total-bill-units');
+        const baseChargeDisplay = document.getElementById('base-charge-display');
+        const totalCollectedDisplay = document.getElementById('total-collected-display');
+        const totalPrimaryDisplay = document.getElementById('total-primary-display');
+        const totalExtraDisplay = document.getElementById('total-extra-display');
+        const totalUnitsTarget = document.getElementById('total-units-target');
+        const tenantsTbody = document.getElementById('tenants-tbody');
+        const resultsTbody = document.getElementById('results-tbody');
+        const addTenantBtn = document.getElementById('add-tenant-btn');
+
+        // --- 3. Core Logic ---
+        function calculate() {
+            let totalPrimaryUnits = 0; // "total sum of difference"
+            const initialCalculations = tenants.map((t) => {
+                const primaryUnits = Math.abs(t.previous - t.current);
+                totalPrimaryUnits += primaryUnits;
+                return { ...t, primaryUnits };
+            });
+
+            const baseChargePerPerson = tenants.length > 0 ? globalSettings.fixedCharge / tenants.length : 0;
+            let sumExtra = 0;
+            let sumTotalFinal = 0;
+
+            // Calculate the pool of extra units to distribute
+            // Formula part: (Total units in bill - sum of difference)
+            const totalExtraPool = globalSettings.totalBillUnits - totalPrimaryUnits;
+
+            const results = initialCalculations.map((t) => {
+                let extraUnits = 0;
+                if (totalPrimaryUnits > 0) {
+                    // Formula applied: ((current reading - previous reading) / total sum of difference) * (Total units in bill - sum of difference)
+                    extraUnits = Math.round((t.primaryUnits / totalPrimaryUnits) * totalExtraPool);
+                }
+                
+                sumExtra += extraUnits;
+                const totalUnits = t.primaryUnits + extraUnits;
+                const variableCost = Math.round(totalUnits * globalSettings.rate);
+                const finalBill = variableCost + Math.round(baseChargePerPerson);
+                
+                sumTotalFinal += finalBill;
+
+                return {
+                    ...t,
+                    extraUnits,
+                    totalUnits,
+                    variableCost,
+                    finalBill,
+                };
+            });
+
+            return { 
+                results, 
+                totals: { primary: totalPrimaryUnits, extra: sumExtra, totalCollected: sumTotalFinal },
+                calculatedBaseCharge: Math.round(baseChargePerPerson),
+                totalExtraPool: totalExtraPool
+            };
+        }
+
+        // --- 4. Rendering Functions ---
+        
+        // Render the top settings inputs (run once on init)
+        function initInputs() {
+            rateInput.value = globalSettings.rate;
+            fixedChargeInput.value = globalSettings.fixedCharge;
+            totalBillUnitsInput.value = globalSettings.totalBillUnits;
+        }
+
+        // Render the editable tenants table
+        function renderTenantsTable() {
+            if (tenants.length === 0) {
+                tenantsTbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="px-5 py-8 text-center text-slate-500">
+                            No tenants added. Click "Add Tenant" to begin.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tenantsTbody.innerHTML = tenants.map(tenant => `
+                <tr class="hover:bg-slate-50/50">
+                    <td class="px-5 py-3">
+                        <input type="text" data-id="${tenant.id}" data-field="name" value="${tenant.name}" placeholder="Name" class="tenant-input w-full px-2 py-1.5 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:outline-none transition-colors" />
+                    </td>
+                    <td class="px-5 py-3">
+                        <input type="number" data-id="${tenant.id}" data-field="current" value="${tenant.current || ''}" class="tenant-input w-full px-2 py-1.5 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:outline-none transition-colors" />
+                    </td>
+                    <td class="px-5 py-3">
+                        <input type="number" data-id="${tenant.id}" data-field="previous" value="${tenant.previous || ''}" class="tenant-input w-full px-2 py-1.5 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:outline-none transition-colors" />
+                    </td>
+                    <td class="px-5 py-3 text-center">
+                        <button data-id="${tenant.id}" class="delete-btn text-slate-400 hover:text-red-500 transition-colors p-1" title="Remove Tenant">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Render the results and update summary cards
+        function renderResultsAndSummary() {
+            const { results, totals, calculatedBaseCharge, totalExtraPool } = calculate();
+
+            // Update Summary UI
+            baseChargeDisplay.textContent = `₹${calculatedBaseCharge} / person`;
+            totalCollectedDisplay.textContent = `₹${totals.totalCollected.toLocaleString()}`;
+            totalPrimaryDisplay.textContent = totals.primary;
+            totalExtraDisplay.textContent = totals.extra;
+            totalUnitsTarget.textContent = totalExtraPool; // Shows the dynamically calculated pool
+
+            // Render Results Table
+            resultsTbody.innerHTML = results.map(res => `
+                <tr class="hover:bg-slate-50/50">
+                    <td class="px-5 py-3 font-medium text-slate-700">
+                        ${res.name || 'Unnamed'}
+                    </td>
+                    <td class="px-5 py-3 text-right">
+                        ${res.primaryUnits}
+                    </td>
+                    <td class="px-5 py-3 text-right text-blue-600">
+                        +${res.extraUnits}
+                    </td>
+                    <td class="px-5 py-3 text-right font-medium bg-blue-50/30">
+                        ${res.totalUnits}
+                    </td>
+                    <td class="px-5 py-3 text-right text-slate-500">
+                        ₹${calculatedBaseCharge}
+                    </td>
+                    <td class="px-5 py-3 text-right font-bold text-slate-900 bg-slate-50">
+                        ₹${res.finalBill.toLocaleString()}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // --- 5. Event Listeners ---
+
+        // Global settings change
+        document.querySelectorAll('.global-setting').forEach(input => {
+            input.addEventListener('input', (e) => {
+                const id = e.target.id;
+                const value = parseFloat(e.target.value) || 0;
+                
+                if (id === 'setting-rate') globalSettings.rate = value;
+                if (id === 'setting-fixed-charge') globalSettings.fixedCharge = value;
+                if (id === 'setting-total-bill-units') globalSettings.totalBillUnits = value;
+                
+                renderResultsAndSummary();
+            });
+        });
+
+        // Add Tenant
+        addTenantBtn.addEventListener('click', () => {
+            tenants.push({
+                id: crypto.randomUUID(),
+                name: '',
+                current: 0,
+                previous: 0
+            });
+            renderTenantsTable();
+            renderResultsAndSummary();
+        });
+
+        // Event delegation for dynamically created inputs and delete buttons in the Tenants table
+        tenantsTbody.addEventListener('input', (e) => {
+            if (e.target.classList.contains('tenant-input')) {
+                const id = e.target.getAttribute('data-id');
+                const field = e.target.getAttribute('data-field');
+                const value = e.target.value;
+
+                const tenant = tenants.find(t => t.id === id);
+                if (tenant) {
+                    tenant[field] = field === 'name' ? value : (parseFloat(value) || 0);
+                    // Only update the results (avoids re-rendering the inputs so focus isn't lost)
+                    renderResultsAndSummary();
+                }
+            }
+        });
+
+        tenantsTbody.addEventListener('click', (e) => {
+            const deleteBtn = e.target.closest('.delete-btn');
+            if (deleteBtn) {
+                const id = deleteBtn.getAttribute('data-id');
+                tenants = tenants.filter(t => t.id !== id);
+                renderTenantsTable();
+                renderResultsAndSummary();
+            }
+        });
+
+        // --- 6. Initialize App ---
+        initInputs();
+        renderTenantsTable();
+        renderResultsAndSummary();
+        
+    </script>
+</body>
+</html>
